@@ -4,8 +4,8 @@
 .nav {
   position: sticky; top: 0; z-index: 50;
   background: rgba(17,34,33,0.85);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
 .nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 16px 24px; }
@@ -377,8 +377,6 @@
   .skill span { grid-column: 1; }
   .skill b { grid-column: 2; text-align: right; }
   .skill .bar { grid-column: 1 / -1; width: 100%; }
-
-  body::before { animation: none; }
 }
 
 @media (max-width: 640px) {
@@ -425,5 +423,4 @@
   .hero__stat-delta::before, .card::after { animation: none !important; }
   .card::after, .card__cursor-glow { display: none; }
   html.js .reveal { opacity: 1; transform: none; transition: none; }
-  body::before { animation: none; }
 }
