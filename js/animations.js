@@ -8,7 +8,8 @@ const easeInOutQuad = (t) =>
 
 /** Reveal on scroll */
 function initReveal() {
-  const reveals = document.querySelectorAll('.reveal');
+  const reveals = [...document.querySelectorAll('.reveal')]
+    .filter((el) => !el.closest('.hero'));
 
   const finishReveal = (el) => {
     el.classList.remove('reveal');
