@@ -6,8 +6,47 @@ import { applyConfig, renderSkills, renderProjects, renderPartners } from './ren
 import { initAnimations } from './animations.js';
 import { initUI } from './ui.js';
 import { initTilt } from './tilt.js';
+import { applyTranslations, initLanguage, setLanguage } from './i18n.js';
 
-/** Год */
+let currentLanguage = initLanguage();
+
+function renderLanguage() {
+  applyTranslations();
+  applyConfig(config, currentLanguage);
+  renderPartners(
+    document.getElementById('partnersList'),
+    config.partners,
+    config.localized[currentLanguage].partnerSuffix,
+    currentLanguage
+  );
+  renderProjects(
+    document.getElementById('projectsGrid'),
+    document.getElementById('projectsFilters'),
+    projects,
+    projectCategories,
+    currentLanguage
+  );
+  renderSkills(
+    document.getElementById('skillsRoot'),
+    skills,
+    currentLanguage,
+    config.translations[currentLanguage]['skills.categories']
+  );
+}
+
+document.querySelectorAll('[data-language]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const language = button.dataset.language;
+    if (language === currentLanguage) return;
+    currentLanguage = language;
+    setLanguage(language);
+    renderLanguage();
+    initAnimations();
+    initTilt();
+  });
+});
+
+/** Year */
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -22,22 +61,10 @@ document.querySelectorAll('.hero__photo img').forEach((img) => {
   else img.addEventListener('error', handleError, { once: true });
 });
 
-/** 1. Подстановка личных данных */
-applyConfig(config);
+/** Render the selected language and profile data. */
+renderLanguage();
 
-/** 2. ⭐ Партнёры — кликабельные ссылки */
-renderPartners(document.getElementById('partnersList'), config.partners);
-
-/** 3. Проекты и навыки */
-renderProjects(
-  document.getElementById('projectsGrid'),
-  document.getElementById('projectsFilters'),
-  projects,
-  projectCategories
-);
-renderSkills(document.getElementById('skillsRoot'), skills);
-
-/** 4. Оживляем интерфейс */
+/** Initialize interactions. */
 initAnimations();
 initUI();
 initTilt();

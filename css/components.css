@@ -9,11 +9,16 @@
   font-family: inherit;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.3s;
+  transition: transform 0.2s, background-color 0.2s, border-color 0.2s;
   white-space: nowrap; min-height: 44px;
 }
-.btn--accent { background: var(--accent); color: #fff; }
-.btn--accent:hover { background: var(--accent-light); transform: translateY(-2px); box-shadow: var(--glow); }
+#contactForm input:focus-visible,
+#contactForm textarea:focus-visible {
+  outline: 2px solid var(--terra-light);
+  outline-offset: 3px;
+}
+.btn--accent { background: var(--terra); color: var(--deep); }
+.btn--accent:hover { background: var(--terra-light); transform: translateY(-2px); }
 .btn--ghost { background: transparent; border-color: var(--line); color: #fff; }
 .btn--ghost:hover { border-color: var(--accent-light); background: rgba(18,84,70,0.15); transform: translateY(-2px); }
 .btn--full { width: 100%; }
@@ -21,62 +26,25 @@
 /* ══════════════════════════════════════════════════════════
    CARDS / BENTO
    ══════════════════════════════════════════════════════════ */
-.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+.bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--grid-gap); }
 
 .card {
   --mx: 50%; --my: 50%; --rx: 0deg; --ry: 0deg;
-  background:
-    linear-gradient(var(--surface), var(--surface)) padding-box,
-    linear-gradient(135deg, rgba(27,107,90,0.35), rgba(255,255,255,0.05) 40%, rgba(201,111,90,0.25)) border-box;
-  border: 1px solid transparent;
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 28px;
+  padding: var(--card-padding);
   position: relative; overflow: hidden;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset, 0 20px 40px -30px rgba(0,0,0,0.6);
-  transition: box-shadow 0.4s, background 0.3s, border-color 0.3s;
-}
-.card::before {
-  content: '';
-  position: absolute; top: -40%; right: -40%;
-  width: 80%; height: 80%;
-  background: radial-gradient(circle, rgba(27,107,90,0.25), transparent 60%);
-  opacity: 0; transition: opacity 0.5s;
-  pointer-events: none; z-index: 0;
-}
-.card::after {
-  content: '';
-  position: absolute; inset: 0;
-  border-radius: inherit; padding: 1px;
-  background: linear-gradient(120deg, transparent 0%, transparent 40%, rgba(232,167,155,0.6) 50%, transparent 60%, transparent 100%);
-  background-size: 300% 300%;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-          mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-  opacity: 0; transition: opacity 0.4s;
-  pointer-events: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
     transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-4px);
-    background:
-      linear-gradient(var(--surface-hover), var(--surface-hover)) padding-box,
-      linear-gradient(135deg, rgba(27,107,90,0.8), rgba(232,167,155,0.5) 50%, rgba(201,111,90,0.7)) border-box;
-    box-shadow:
-      0 1px 0 rgba(255,255,255,0.06) inset,
-      0 0 0 1px rgba(27,107,90,0.15),
-      0 30px 60px -30px rgba(18,84,70,0.5),
-      0 0 40px rgba(18,84,70,0.25);
+    background: var(--surface-hover);
+    border-color: rgba(255,255,255,0.14);
   }
-  .card:hover::before { opacity: 1; }
-  .card:hover::after { opacity: 1; animation: shimmerBorder 2.4s linear infinite; }
   .card:active { transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry)) scale(0.995); }
   .card:hover .card__cursor-glow { opacity: 1; }
-}
-@keyframes shimmerBorder {
-  0%   { background-position: 100% 100%; }
-  100% { background-position: -100% -100%; }
 }
 .card__cursor-glow {
   position: absolute; inset: 0;
@@ -122,7 +90,6 @@
 .badge .dot {
   width: 8px; height: 8px; border-radius: 50%;
   background: #4ade80;
-  box-shadow: 0 0 12px #4ade80;
   animation: pulse 2s ease-in-out infinite;
 }
 @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.5; } }
@@ -145,13 +112,12 @@
   padding: 10px 20px;
   border-radius: 999px;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s, border-color 0.2s;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
   min-height: 40px;
 }
 .tab:hover { color: #fff; }
 .tab.is-active {
   color: #fff; background: var(--accent); border-color: var(--accent-light);
-  box-shadow: 0 0 20px rgba(18,84,70,0.4);
 }
 .tabs__panel { display: none; flex-direction: column; gap: 18px; padding: 28px; }
 .tabs__panel.is-active { display: flex; animation: fadeUp 0.4s ease; }
@@ -169,43 +135,10 @@
   min-height: 40px;
 }
 .chip:hover { color: #fff; border-color: var(--accent-light); }
-.chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent-light); box-shadow: var(--glow); }
+.chip.is-active { background: var(--accent); color: #fff; border-color: var(--accent-light); }
 
-/* ══════════════════════════════════════════════════════════
-   SKILL BARS
-   ══════════════════════════════════════════════════════════ */
-.skill { display: grid; grid-template-columns: 240px 1fr 60px; align-items: center; gap: 18px; }
-.skill span { font-size: 0.96rem; color: #fff; }
-.skill b {
-  font-family: var(--font-mono), monospace;
-  color: var(--muted); font-weight: 500;
-  text-align: right; font-size: 0.9rem; min-width: 44px;
-}
-.bar {
-  height: 8px; border-radius: 999px;
-  background: rgba(255,255,255,0.06);
-  overflow: hidden; position: relative;
-}
-.bar i {
-  display: block; height: 100%; width: 0;
-  background: linear-gradient(90deg, var(--accent), var(--accent-light) 40%, var(--terra-light));
-  border-radius: 999px;
-  transition: width 1.2s cubic-bezier(.45, 0, .25, 1);
-  position: relative; overflow: hidden;
-  box-shadow: 0 0 18px rgba(27,107,90,0.5);
-}
-.bar i::after {
-  content: '';
-  position: absolute; inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-  transform: translateX(-100%);
-  animation: barShine 2.6s ease-in-out infinite;
-}
-@keyframes barShine {
-  0%   { transform: translateX(-100%); }
-  60%  { transform: translateX(220%); }
-  100% { transform: translateX(220%); }
-}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+.skill-tag { cursor: default; }
 
 /* ══════════════════════════════════════════════════════════
    FORM
@@ -266,7 +199,6 @@
   background: var(--accent); color: #fff;
   padding: 12px 22px; border-radius: 999px;
   font-size: 0.9rem; font-weight: 600;
-  box-shadow: var(--glow);
   transition: transform 0.35s cubic-bezier(.2,.7,.2,1);
   z-index: 200; pointer-events: none;
   max-width: 90vw; text-align: center;
