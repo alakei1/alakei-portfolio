@@ -1,9 +1,6 @@
 /** Табы навыков, фильтр проектов, копирование email, форма, тост */
 
-import { animateSkillsPanel } from './animations.js';
-
-const prefersReducedMotion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { translate } from './i18n.js';
 
 /** ── Toast ── */
 const toast = document.getElementById('toast');
@@ -22,11 +19,10 @@ function initTabs() {
   const root = document.querySelector('[data-skills-root]');
   if (!root) return;
 
-  const tabs = Array.from(root.querySelectorAll('.tab'));
-  const panels = Array.from(root.querySelectorAll('.tabs__panel'));
-
   function activateTab(tab) {
     const id = tab.dataset.tab;
+    const tabs = Array.from(root.querySelectorAll('.tab'));
+    const panels = Array.from(root.querySelectorAll('.tabs__panel'));
 
     tabs.forEach((t) => {
       const isActive = t === tab;
@@ -38,53 +34,49 @@ function initTabs() {
     panels.forEach((p) => {
       const isActive = p.dataset.panel === id;
       p.classList.toggle('is-active', isActive);
-      if (isActive) {
-        p.querySelectorAll('.bar i').forEach((b) => { b.style.width = '0%'; });
-        p.querySelectorAll('.skill b').forEach((n) => { n.textContent = '0%'; });
-        animateSkillsPanel(p);
-      }
     });
   }
 
-  tabs.forEach((tab) => tab.addEventListener('click', () => activateTab(tab)));
+  root.addEventListener('click', (event) => {
+    const tab = event.target.closest('.tab');
+    if (tab && root.contains(tab)) activateTab(tab);
+  });
 
-  const tabsContainer = root.querySelector('.tabs');
-  if (tabsContainer) {
-    tabsContainer.addEventListener('keydown', (e) => {
-      const idx = tabs.indexOf(document.activeElement);
-      if (idx === -1) return;
+  root.addEventListener('keydown', (event) => {
+    const currentTab = event.target.closest('.tab');
+    if (!currentTab) return;
+    const tabs = Array.from(root.querySelectorAll('.tab'));
+    const idx = tabs.indexOf(currentTab);
 
-      let next = null;
-      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
-      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
-      else if (e.key === 'Home') next = tabs[0];
-      else if (e.key === 'End') next = tabs[tabs.length - 1];
-      else return;
+    let next = null;
+    if (event.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+    else if (event.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+    else if (event.key === 'Home') next = tabs[0];
+    else if (event.key === 'End') next = tabs[tabs.length - 1];
+    else return;
 
-      e.preventDefault();
-      if (next) { next.focus(); activateTab(next); }
-    });
-  }
+    event.preventDefault();
+    if (next) { next.focus(); activateTab(next); }
+  });
 }
 
 /** ── Фильтр проектов ── */
 function initFilter() {
-  const chips = document.querySelectorAll('.chip');
-  const projects = document.querySelectorAll('.project');
-  if (!chips.length) return;
+  const filters = document.getElementById('projectsFilters');
+  if (!filters) return;
 
-  chips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const f = chip.dataset.filter;
-      chips.forEach((c) => {
-        const isActive = c === chip;
-        c.classList.toggle('is-active', isActive);
-        c.setAttribute('aria-pressed', String(isActive));
-      });
-      projects.forEach((p) => {
-        const show = f === 'all' || p.dataset.cat === f;
-        p.classList.toggle('is-hidden', !show);
-      });
+  filters.addEventListener('click', (event) => {
+    const chip = event.target.closest('.chip');
+    if (!chip || !filters.contains(chip)) return;
+    const f = chip.dataset.filter;
+    filters.querySelectorAll('.chip').forEach((currentChip) => {
+      const isActive = currentChip === chip;
+      currentChip.classList.toggle('is-active', isActive);
+      currentChip.setAttribute('aria-pressed', String(isActive));
+    });
+    document.querySelectorAll('.project').forEach((project) => {
+      const show = f === 'all' || project.dataset.cat === f;
+      project.classList.toggle('is-hidden', !show);
     });
   });
 }
@@ -100,11 +92,11 @@ function initCopy() {
     if (navigator.clipboard && window.isSecureContext) {
       try {
         await navigator.clipboard.writeText(value);
-        showToast('Скопировано ✓');
+        showToast(translate('toast.copied'));
         return;
       } catch (_) { /* fallthrough */ }
     }
-    showToast('Скопируйте вручную: ' + value, 4000);
+    showToast(translate('toast.manualCopy', { email: value }), 4000);
   });
 }
 
@@ -117,15 +109,16 @@ function initForm() {
     e.preventDefault();
 
     if (!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(form.action)) {
-      showToast('Проверь formspreeId в js/data/config.js', 4000);
+      showToast(translate('toast.formConfig'), 4000);
       return;
     }
 
     const btn = form.querySelector('button[type=submit]');
     if (!btn) return;
 
-    const original = btn.textContent || '';
-    btn.textContent = 'Отправляю…';
+    const label = btn.querySelector('[data-i18n]');
+    if (label) label.textContent = translate('toast.sending');
+    else btn.textContent = translate('toast.sending');
     btn.disabled = true;
 
     try {
@@ -136,15 +129,16 @@ function initForm() {
       });
 
       if (res.ok) {
-        showToast('Заявка отправлена ✓', 2500);
+        showToast(translate('toast.sent'), 2500);
         form.reset();
       } else {
-        showToast('Ошибка при отправке. Попробуйте позже', 3000);
+        showToast(translate('toast.sendError'), 3000);
       }
     } catch {
-      showToast('Проблема с сетью', 3000);
+      showToast(translate('toast.networkError'), 3000);
     } finally {
-      btn.textContent = original;
+      if (label) label.textContent = translate('contact.submit');
+      else btn.textContent = translate('contact.submit');
       btn.disabled = false;
     }
   });

@@ -1,4 +1,4 @@
-/** Reveal, счётчики, кольцо прогресса, полоски навыков */
+/** Reveal, counters, and the experience ring */
 
 const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,15 +27,7 @@ function initReveal() {
       const el = entry.target;
       el.classList.add('is-visible');
 
-      const onEnd = (ev) => {
-        if (ev.target !== el) return;
-        if (ev.propertyName === 'transform' || ev.propertyName === 'opacity') {
-          finishReveal(el);
-          el.removeEventListener('transitionend', onEnd);
-        }
-      };
-      el.addEventListener('transitionend', onEnd);
-      window.setTimeout(() => finishReveal(el), 1000);
+        window.setTimeout(() => finishReveal(el), 800);
       io.unobserve(el);
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
@@ -96,51 +88,11 @@ function animateRing(ring) {
   });
 }
 
-/** Полоски навыков */
-export function animateSkillsPanel(panel) {
-  if (!panel) return;
-  panel.querySelectorAll('.skill').forEach((skill, i) => {
-    const bar = skill.querySelector('.bar i');
-    const num = skill.querySelector('b');
-    if (!bar || !num) return;
-
-    const target = parseInt(bar.dataset.value || '', 10);
-    if (!Number.isFinite(target)) return;
-
-    if (prefersReducedMotion()) {
-      bar.style.width = target + '%';
-      num.textContent = target + '%';
-      return;
-    }
-
-    const duration = 1200;
-    bar.style.width = '0%';
-    num.textContent = '0%';
-
-    window.setTimeout(() => {
-      bar.style.width = target + '%';
-      const start = performance.now();
-      let lastValue = -1;
-
-      const tick = (now) => {
-        const t = Math.min((now - start) / duration, 1);
-        const value = Math.round(target * easeInOutQuad(t));
-        if (value !== lastValue) { num.textContent = value + '%'; lastValue = value; }
-        if (t < 1) requestAnimationFrame(tick);
-        else num.textContent = target + '%';
-      };
-      requestAnimationFrame(tick);
-    }, i * 90);
-  });
-}
-
-/** Общий обзервер для счётчиков / кольца / скиллов */
+/** Shared observer for counters and the experience ring */
 function initObservers() {
   if (!('IntersectionObserver' in window)) {
     document.querySelectorAll('[data-counter]').forEach(animateCounter);
     document.querySelectorAll('[data-ring]').forEach(animateRing);
-    const panel = document.querySelector('.tabs__panel.is-active');
-    if (panel) animateSkillsPanel(panel);
     return;
   }
 
@@ -151,17 +103,12 @@ function initObservers() {
 
       if (el.matches('[data-counter]')) animateCounter(el);
       if (el.matches('[data-ring]')) animateRing(el);
-      if (el.matches('[data-skills-root]')) {
-        const panel = el.querySelector('.tabs__panel.is-active');
-        if (panel) animateSkillsPanel(panel);
-      }
       io.unobserve(el);
     });
   }, { threshold: 0.2 });
 
   document.querySelectorAll('[data-counter]').forEach((el) => io.observe(el));
   document.querySelectorAll('[data-ring]').forEach((el) => io.observe(el));
-  document.querySelectorAll('[data-skills-root]').forEach((el) => io.observe(el));
 }
 
 export function initAnimations() {

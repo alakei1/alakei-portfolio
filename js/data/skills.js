@@ -1,49 +1,52 @@
 /**
  * ╔══════════════════════════════════════════════════════╗
- * ║  НАВЫКИ                                              ║
- * ║  value — процент от 0 до 100.                       ║
+ * ║  SKILLS                                              ║
+ * ║  Keep skill names factual and group them by category.║
  * ╚══════════════════════════════════════════════════════╝
  */
 export const skills = [
   {
     id: 'backend',
-    label: 'Backend',
-    active: true,           // активный таб по умолчанию
+    labels: { en: 'Backend', ru: 'Backend' },
+    active: true,
     items: [
-      { name: 'Python / FastAPI', value: 80 },
-      { name: 'PostgreSQL / SQL', value: 75 },
-      { name: 'Docker / Compose', value: 70 },
-      { name: 'REST API / Swagger', value: 75 },
+      { name: 'Python', labels: { en: 'Python', ru: 'Python' } },
+      { name: 'FastAPI', labels: { en: 'FastAPI', ru: 'FastAPI' } },
+      { name: 'Django', labels: { en: 'Django', ru: 'Django' } },
+      { name: 'PostgreSQL / SQL', labels: { en: 'PostgreSQL / SQL', ru: 'PostgreSQL / SQL' } },
+      { name: 'REST API / Swagger', labels: { en: 'REST API / Swagger', ru: 'REST API / Swagger' } },
+      { name: 'SQLite', labels: { en: 'SQLite', ru: 'SQLite' } },
     ],
   },
   {
     id: 'devops',
-    label: 'DevOps',
+    labels: { en: 'DevOps', ru: 'DevOps' },
     items: [
-      { name: 'Linux / Bash', value: 65 },
-      { name: 'Git / GitHub Actions', value: 75 },
-      { name: 'Nginx', value: 60 },
-      { name: 'Prometheus / Grafana', value: 50 },
+      { name: 'Linux / Bash', labels: { en: 'Linux / Bash', ru: 'Linux / Bash' } },
+      { name: 'Docker / Compose', labels: { en: 'Docker / Compose', ru: 'Docker / Compose' } },
+      { name: 'GitHub Actions', labels: { en: 'GitHub Actions', ru: 'GitHub Actions' } },
+      { name: 'Nginx', labels: { en: 'Nginx', ru: 'Nginx' } },
+      { name: 'Prometheus / Grafana', labels: { en: 'Prometheus / Grafana', ru: 'Prometheus / Grafana' } },
     ],
   },
   {
     id: 'ml',
-    label: 'ML / Data',
+    labels: { en: 'ML / Data', ru: 'ML / Данные' },
     items: [
-      { name: 'Python (pandas, numpy)', value: 70 },
-      { name: 'scikit-learn', value: 60 },
-      { name: 'Jupyter / Google Colab', value: 75 },
-      { name: 'RAG / Векторный поиск', value: 50 },
+      { name: 'pandas / NumPy', labels: { en: 'pandas / NumPy', ru: 'pandas / NumPy' } },
+      { name: 'scikit-learn', labels: { en: 'scikit-learn', ru: 'scikit-learn' } },
+      { name: 'Jupyter / Google Colab', labels: { en: 'Jupyter / Google Colab', ru: 'Jupyter / Google Colab' } },
+      { name: 'RAG / Vector search', labels: { en: 'RAG / Vector search', ru: 'RAG / Векторный поиск' } },
     ],
   },
   {
     id: 'tools',
-    label: 'Tools',
+    labels: { en: 'Tools', ru: 'Инструменты' },
     items: [
-      { name: 'Git / GitHub', value: 85 },
-      { name: 'VS Code / PyCharm', value: 90 },
-      { name: 'Postman / Swagger', value: 70 },
-      { name: 'Notion / Linear', value: 80 },
+      { name: 'Git / GitHub', labels: { en: 'Git / GitHub', ru: 'Git / GitHub' } },
+      { name: 'VS Code / PyCharm', labels: { en: 'VS Code / PyCharm', ru: 'VS Code / PyCharm' } },
+      { name: 'Postman / Swagger', labels: { en: 'Postman / Swagger', ru: 'Postman / Swagger' } },
+      { name: 'Notion / Linear', labels: { en: 'Notion / Linear', ru: 'Notion / Linear' } },
     ],
   },
 ];

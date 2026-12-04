@@ -15,7 +15,15 @@
   --terra-light: #E8A79B;
   --text: #FFFFFF;
   --muted: #A8BDB5;
-  --glow: 0 0 40px rgba(18,84,70,0.35);
+  --space-1: 0.5rem;
+  --space-2: 0.75rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --section-space: 6rem;
+  --grid-gap: 1.25rem;
+  --card-padding: 1.75rem;
   --radius: 24px;
   --radius-lg: 28px;
   --font-display: 'Syne', sans-serif;
@@ -92,21 +100,22 @@ img { max-width: 100%; height: auto; display: block; }
   padding: 0 24px;
   position: relative; z-index: 1;
 }
-.section { padding: 100px 0; }
+.section { padding: var(--section-space) 0; }
 .section__head { margin-bottom: 40px; max-width: 780px; }
 .section__head h2 {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
   font-weight: 700; letter-spacing: -0.02em;
   line-height: 1.15; margin-top: 8px;
   text-wrap: balance;
 }
 .section__head em { font-style: normal; color: var(--terra-light); }
+.section__head h2 { overflow-wrap: anywhere; }
 
 /* Reveal */
 html.js .reveal {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.2,.7,.2,1);
+  opacity: 0; transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
 }
 html.js .reveal.is-visible { opacity: 1; transform: none; }
 html.js .hero .reveal { opacity: 1; transform: none; transition: none; }

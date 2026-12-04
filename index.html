@@ -1,21 +1,20 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <script>document.documentElement.classList.add('js');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Алексей Лугачев — Python Backend / DevOps / ML Engineer</title>
-  <meta name="description" content="Python-разработчик с фокусом на бэкенд, DevOps и ML. Участник проекта Sova — мультиагентной ИИ-платформы." />
+  <title>Alexey Lugachev — Python Backend / DevOps / ML Engineer</title>
+  <meta name="description" content="Python developer focused on backend engineering, DevOps, and machine learning. Building Sova, a multi-agent AI platform." />
   <meta name="theme-color" content="#112221" />
-  <meta property="og:title" content="Алексей Лугачев — Python Backend / DevOps / ML" />
-  <meta property="og:description" content="Python · FastAPI · Docker · ML" />
+  <meta property="og:title" content="Alexey Lugachev — Python Backend / DevOps / ML Engineer" />
+  <meta property="og:description" content="Python developer focused on backend engineering, DevOps, and machine learning. Building Sova, a multi-agent AI platform." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%8D%3C/text%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/base.css" />
   <link rel="stylesheet" href="css/components.css" />
@@ -23,24 +22,28 @@
 </head>
 <body>
 
-<a href="#main" class="skip-link">Перейти к содержимому</a>
+<a href="#main" class="skip-link" data-i18n="skip">Skip to content</a>
 
 <!-- ════════════════════════════════════════════════════════
      NAV
      ════════════════════════════════════════════════════════ -->
-<nav class="nav" aria-label="Основная навигация">
+<nav class="nav" aria-label="Main navigation" data-i18n-aria-label="nav.label">
   <div class="container nav__inner">
-    <a href="#" class="nav__logo" aria-label="На главную">
+    <a href="#" class="nav__logo" aria-label="Go to homepage" data-i18n-aria-label="nav.home">
       <span data-config="nick">alakei1</span><span>.dev</span>
     </a>
     <ul class="nav__links">
-      <li><a href="#about">Обо мне</a></li>
-      <li><a href="#skills">Навыки</a></li>
-      <li><a href="#projects">Проекты</a></li>
-      <li><a href="#services">Сотрудничество</a></li>
-      <li><a href="#contact">Контакты</a></li>
+      <li><a href="#about" data-i18n="nav.about">About</a></li>
+      <li><a href="#skills" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#services" data-i18n="nav.services">Work together</a></li>
+      <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
     </ul>
-    <a href="#contact" class="btn btn--accent nav__btn">Обсудить проект</a>
+    <div class="language-switch" role="group" aria-label="Language" data-i18n-aria-label="language.label">
+      <button type="button" data-language="en" aria-pressed="true" aria-label="English">EN</button>
+      <button type="button" data-language="ru" aria-pressed="false" aria-label="Russian">RU</button>
+    </div>
+    <a href="#contact" class="btn btn--accent nav__btn" data-i18n="nav.cta">Discuss a project</a>
   </div>
 </nav>
 
@@ -54,7 +57,7 @@
   <div class="bento bento--hero">
 
     <article class="card hero__funding reveal">
-      <p class="card__kicker">Опыт в разработке</p>
+      <p class="card__kicker" data-i18n="hero.experience">Development experience</p>
       <div class="progress-ring" data-config-ring="experience.backendPercent" data-ring="60">
         <svg viewBox="0 0 120 120" aria-hidden="true">
           <circle class="progress-ring__bg" cx="60" cy="60" r="48"/>
@@ -62,32 +65,33 @@
         </svg>
         <div class="progress-ring__label">
           <b data-config-counter="experience.backendPercent" data-suffix="%">60%</b>
-          <span>бэкенд-задач</span>
+          <span data-i18n="hero.backendTasks">backend tasks</span>
         </div>
       </div>
       <div class="hero__big-num" data-config-counter="experience.years" data-suffix="+">1+</div>
-      <p class="card__sub">год коммерческой разработки на Python</p>
+      <p class="card__sub" data-i18n="hero.commercialPython">year of commercial Python development</p>
     </article>
 
     <article class="card hero__views reveal">
       <div class="hero__stat-num" data-config-counter="experience.activeProjects" data-suffix="+">2+</div>
-      <p class="card__sub">активных проекта в разработке</p>
+      <p class="card__sub" data-i18n="hero.activeProjects">active projects in development</p>
     </article>
 
     <article class="card hero__users reveal">
-      <p class="card__kicker">Специализация</p>
+      <p class="card__kicker" data-i18n="hero.specialization">Specialization</p>
       <div class="hero__stat-num hero__stat-num--text">Backend</div>
       <div class="hero__stat-delta">+ DevOps + ML</div>
     </article>
 
     <article class="card hero__team reveal">
-      <p class="card__kicker">Партнёры</p>
+      <p class="card__kicker" data-i18n="hero.partners">Partners</p>
 
       <div class="hero__photo">
         <picture>
           <source srcset="assets/photo.webp" type="image/webp" />
           <img src="assets/photo.png"
-               alt="Алексей Лугачев"
+               alt="Alexey Lugachev"
+               data-i18n-alt="photo.alt"
                width="96" height="96"
                loading="lazy" decoding="async" />
         </picture>
@@ -101,19 +105,19 @@
         <span class="avatars__more">+1</span>
       </div>
       <div class="hero__team-bottom">
-        <p class="card__kicker">Совместные проекты</p>
+        <p class="card__kicker" data-i18n="hero.teamProjects">Joint projects</p>
         <div class="hero__stat-num" data-config-counter="experience.jointProjects">1</div>
-        <div class="hero__stat-delta">+ в разработке</div>
+        <div class="hero__stat-delta" data-i18n="hero.inProgress">+ in progress</div>
       </div>
     </article>
 
     <article class="card hero__center reveal">
-      <span class="badge"><span class="dot" aria-hidden="true"></span> Открыт к проектам</span>
-      <h1 id="hero-title">Python Backend, DevOps и <em>ML Engineer</em></h1>
-      <p class="lead">Создаю интеллектуальное ядро для продуктов: от API и баз данных до ML-пайплайнов и инфраструктуры.</p>
+      <span class="badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Available for Part-time &amp; Freelance</span></span>
+      <h1 id="hero-title" data-i18n="hero.title" data-i18n-html>Python Backend, DevOps &amp; <em>ML Engineer</em></h1>
+      <p class="lead" data-i18n="hero.lead">I build the intelligent core of products: from APIs and databases to ML pipelines and infrastructure.</p>
       <div class="hero__cta">
-        <a href="#contact" class="btn btn--accent">Обсудить проект</a>
-        <a href="#projects" class="btn btn--ghost">Смотреть кейсы →</a>
+        <a href="#contact" class="btn btn--accent" data-i18n="nav.cta">Discuss a project</a>
+        <a href="#projects" class="btn btn--ghost" data-i18n="hero.viewCases">View projects →</a>
       </div>
     </article>
 
@@ -125,17 +129,17 @@
       <pre class="terminal__body"><code><span class="t-cmd">$</span> whoami
 <span class="t-out">python-backend · devops · ml</span>
 <span class="t-cmd">$</span> status
-<span class="t-ok">● available</span></code></pre>
+<span class="t-ok" data-i18n="hero.terminalStatus">● available</span></code></pre>
     </article>
 
     <article class="card hero__mini reveal">
-      <p class="card__kicker">Локация</p>
-      <div class="hero__big-num hero__big-num--sm" data-config="location">РФ</div>
-      <p class="card__sub">GMT+3 · удалённо</p>
+      <p class="card__kicker" data-i18n="hero.location">Location</p>
+      <div class="hero__big-num hero__big-num--sm" data-config="location">Russia</div>
+      <p class="card__sub" data-i18n="hero.remote">GMT+3 · remote</p>
     </article>
 
     <article class="card hero__stack reveal">
-      <p class="card__kicker">Стек</p>
+      <p class="card__kicker" data-i18n="hero.stack">Stack</p>
       <div class="tags tags--small">
         <span class="tag">Python</span>
         <span class="tag">FastAPI</span>
@@ -147,9 +151,9 @@
     </article>
 
     <article class="card hero__cta-card reveal">
-      <p class="card__kicker">Свободен</p>
-      <h3 class="hero__cta-title">Готов обсудить ваш проект</h3>
-      <a href="#contact" class="btn btn--accent btn--full">Написать</a>
+      <p class="card__kicker" data-i18n="hero.available">Available</p>
+      <h3 class="hero__cta-title" data-i18n="hero.ctaTitle">Let’s discuss your project</h3>
+      <a href="#contact" class="btn btn--accent btn--full" data-i18n="hero.write">Get in touch</a>
     </article>
 
   </div>
@@ -160,42 +164,32 @@
      ════════════════════════════════════════════════════════ -->
 <section class="section container" id="about">
   <header class="section__head reveal">
-    <span class="mono muted">01 / Обо мне</span>
-    <h2>Продуктовый подход, <em>инженерная точность</em></h2>
+    <span class="mono muted" data-i18n="about.kicker">01 / About</span>
+    <h2 data-i18n="about.heading" data-i18n-html>Product thinking, <em>engineering precision</em></h2>
   </header>
 
   <div class="bento bento--about">
     <article class="card about__text reveal">
-      <p>
-        Привет! Меня зовут <span data-config="firstName">Алексей</span>. Я Python-разработчик с фокусом на бэкенд
-        и интересом к ML/DevOps. Мой коммерческий опыт — 1 год, но за это время
-        я успел погрузиться в полный цикл создания продуктов: от проектирования
-        API до деплоя и мониторинга.
-      </p>
-      <p>
-        Сейчас я работаю над <b>Sova</b> — мультиагентной ИИ-платформой для
-        инженеров и руководителей. Это амбициозный проект, где я отвечаю за
-        ML-часть и помогаю выстраивать инфраструктуру. Мы используем Python и Go,
-        чтобы обеспечить скорость и надёжность на уровне Enterprise.
-      </p>
+      <p data-i18n="about.intro">Hi, I’m Alexey. I’m a Python developer focused on backend engineering, with an interest in ML and DevOps. In one year of commercial experience, I’ve worked across the product lifecycle—from API design to deployment and monitoring.</p>
+      <p data-i18n="about.sova">I’m currently working on Sova, a multi-agent AI platform for engineers and business leaders. I focus on its ML components and help build the infrastructure. We use Python and Go to deliver reliable, enterprise-ready systems.</p>
       <div class="principles">
         <div class="principle">
           <span class="principle__num" aria-hidden="true">→</span>
-          <div><b>Прозрачность.</b> Держу заказчика в курсе на каждом этапе.</div>
+          <div data-i18n="about.transparency">Transparency. I keep clients informed at every stage.</div>
         </div>
         <div class="principle">
           <span class="principle__num" aria-hidden="true">→</span>
-          <div><b>Понятный код.</b> Пишу так, чтобы через полгода его понял и я, и коллеги.</div>
+          <div data-i18n="about.clearCode">Clear code. I write code that my colleagues and I can understand six months later.</div>
         </div>
         <div class="principle">
           <span class="principle__num" aria-hidden="true">→</span>
-          <div><b>Результат.</b> Решаю бизнес-задачи, а не просто «пишу код».</div>
+          <div data-i18n="about.results">Results. I solve business problems, not just write code.</div>
         </div>
       </div>
     </article>
 
     <article class="card about__stack reveal">
-      <p class="mono muted">// стек</p>
+      <p class="mono muted" data-i18n="about.stack">// stack</p>
       <div class="tags">
         <span class="tag">Python</span>
         <span class="tag">FastAPI</span>
@@ -206,19 +200,19 @@
         <span class="tag">Docker Compose</span>
         <span class="tag">Git</span>
         <span class="tag">GitHub Actions</span>
-        <span class="tag tag--terra">Go (основы)</span>
+        <span class="tag tag--terra" data-i18n="about.goBasics">Go (basics)</span>
         <span class="tag tag--terra">scikit-learn</span>
         <span class="tag tag--terra">pandas</span>
       </div>
     </article>
 
     <article class="card facts reveal">
-      <p class="mono muted">// быстрые факты</p>
+      <p class="mono muted" data-i18n="about.facts">// quick facts</p>
       <ul class="facts__list">
-        <li><b>2024</b><span>начало коммерческой разработки</span></li>
-        <li><b>Sova</b><span>участие в ИИ-платформе</span></li>
-        <li><b data-config="partnersCount">2</b><span>партнёра-инженера</span></li>
-        <li><b>∞</b><span>чашек кофе</span></li>
+        <li><b>2024</b><span data-i18n="about.year">started commercial development</span></li>
+        <li><b>Sova</b><span data-i18n="about.sovaFact">working on an AI platform</span></li>
+        <li><b data-config="partnersCount">2</b><span data-i18n="about.partnersFact">engineering partners</span></li>
+        <li><b>∞</b><span data-i18n="about.coffee">cups of coffee</span></li>
       </ul>
     </article>
   </div>
@@ -229,8 +223,8 @@
      ════════════════════════════════════════════════════════ -->
 <section class="section container" id="skills">
   <header class="section__head reveal">
-    <span class="mono muted">02 / Навыки</span>
-    <h2>Технологии, с которыми работаю <em>ежедневно</em></h2>
+    <span class="mono muted" data-i18n="skills.kicker">02 / Skills</span>
+    <h2 data-i18n="skills.heading" data-i18n-html>Technologies I work with <em>every day</em></h2>
   </header>
 
   <!-- Содержимое вставит js/render.js -->
@@ -242,12 +236,12 @@
      ════════════════════════════════════════════════════════ -->
 <section class="section container" id="projects">
   <header class="section__head reveal">
-    <span class="mono muted">03 / Проекты</span>
-    <h2>Избранные <em>кейсы</em></h2>
+    <span class="mono muted" data-i18n="projects.kicker">03 / Projects</span>
+    <h2 data-i18n="projects.heading" data-i18n-html>Selected <em>projects</em></h2>
   </header>
 
   <!-- Фильтры тоже рендерит JS (по уникальным категориям) -->
-  <div class="filters reveal" id="projectsFilters" role="group" aria-label="Фильтр проектов"></div>
+  <div class="filters reveal" id="projectsFilters" role="group" aria-label="Filter projects" data-i18n-aria-label="projects.filters"></div>
 
   <!-- Сетка проектов -->
   <div class="bento bento--projects" id="projectsGrid"></div>
@@ -258,34 +252,34 @@
      ════════════════════════════════════════════════════════ -->
 <section class="section container" id="services">
   <header class="section__head reveal">
-    <span class="mono muted">04 / Сотрудничество</span>
-    <h2>Готов к <em>сотрудничеству</em></h2>
+    <span class="mono muted" data-i18n="services.kicker">04 / Work together</span>
+    <h2 data-i18n="services.heading" data-i18n-html>Let’s <em>work together</em></h2>
   </header>
 
   <div class="bento bento--services">
     <article class="card service reveal">
-      <span class="mono muted">разработка</span>
-      <h3>Backend-разработка</h3>
-      <p>API, базы данных, интеграции, автоматизация бизнес-процессов.</p>
-      <div class="service__meta"><b>обсуждается</b> · по проекту</div>
+      <span class="mono muted" data-i18n="services.backendCategory">backend</span>
+      <h3 data-i18n="services.backendTitle">Backend development</h3>
+      <p data-i18n="services.backendDescription">APIs, databases, integrations, and business process automation.</p>
+      <div class="service__meta" data-i18n="services.backendMeta">Scope discussed · per project</div>
     </article>
     <article class="card service reveal">
-      <span class="mono muted">инфраструктура</span>
-      <h3>DevOps-задачи</h3>
-      <p>Настройка CI/CD, Docker, базовый мониторинг, деплой.</p>
-      <div class="service__meta"><b>от 3 дней</b> · по задаче</div>
+      <span class="mono muted" data-i18n="services.devopsCategory">infrastructure</span>
+      <h3 data-i18n="services.devopsTitle">DevOps</h3>
+      <p data-i18n="services.devopsDescription">CI/CD setup, Docker, basic monitoring, and deployments.</p>
+      <div class="service__meta" data-i18n="services.devopsMeta">From 3 days · per task</div>
     </article>
     <article class="card service reveal">
-      <span class="mono muted">данные</span>
-      <h3>ML-консультации</h3>
-      <p>Помощь с пайплайнами данных, обучение моделей, разбор кейсов.</p>
-      <div class="service__meta"><b>по сессиям</b> · от 1 часа</div>
+      <span class="mono muted" data-i18n="services.mlCategory">data</span>
+      <h3 data-i18n="services.mlTitle">ML consulting</h3>
+      <p data-i18n="services.mlDescription">Guidance on data pipelines, model training, and problem analysis.</p>
+      <div class="service__meta" data-i18n="services.mlMeta">By session · from 1 hour</div>
     </article>
     <article class="card service reveal">
-      <span class="mono muted">поддержка</span>
-      <h3>Техподдержка</h3>
-      <p>Доработки, фиксы, обновления и мониторинг существующих проектов.</p>
-      <div class="service__meta"><b>ежемесячно</b> · по договорённости</div>
+      <span class="mono muted" data-i18n="services.supportCategory">support</span>
+      <h3 data-i18n="services.supportTitle">Technical support</h3>
+      <p data-i18n="services.supportDescription">Improvements, fixes, updates, and monitoring for existing projects.</p>
+      <div class="service__meta" data-i18n="services.supportMeta">Monthly · by agreement</div>
     </article>
   </div>
 </section>
@@ -295,41 +289,41 @@
      ════════════════════════════════════════════════════════ -->
 <section class="section container" id="contact">
   <header class="section__head reveal">
-    <span class="mono muted">05 / Контакты</span>
-    <h2>Обсудим <em>ваш проект</em>?</h2>
+    <span class="mono muted" data-i18n="contact.kicker">05 / Contact</span>
+    <h2 data-i18n="contact.heading" data-i18n-html>Let’s discuss <em>your project</em></h2>
   </header>
 
   <div class="bento bento--contact">
     <article class="card contact__form reveal">
       <form id="contactForm" action="" method="POST" novalidate>
         <label>
-          <span>Имя</span>
-          <input type="text" name="name" placeholder="Как вас зовут?" autocomplete="name" required />
+          <span data-i18n="contact.name">Name</span>
+          <input type="text" name="name" placeholder="What should I call you?" data-i18n-placeholder="contact.namePlaceholder" autocomplete="name" required />
         </label>
         <label>
-          <span>Email</span>
+          <span data-i18n="contact.email">Email</span>
           <input type="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required />
         </label>
         <label>
-          <span>О проекте</span>
-          <textarea name="message" rows="4" placeholder="Пара слов о задаче, сроках и бюджете" required></textarea>
+          <span data-i18n="contact.project">About the project</span>
+          <textarea name="message" rows="4" placeholder="A few words about the task, timeline, and budget" data-i18n-placeholder="contact.messagePlaceholder" required></textarea>
         </label>
-        <button type="submit" class="btn btn--accent btn--full">Отправить заявку</button>
-        <p class="form__note">Отвечу в течение 24 часов.</p>
+        <button type="submit" class="btn btn--accent btn--full" data-i18n="contact.submit">Send inquiry</button>
+        <p class="form__note" data-i18n="contact.note">I usually reply within 24 hours.</p>
       </form>
     </article>
 
     <article class="card availability reveal">
       <div class="availability__row">
         <span class="dot" aria-hidden="true"></span>
-        <span>Свободен для новых проектов</span>
+        <span data-i18n="contact.available">Available for new projects</span>
       </div>
-      <p class="muted">Ближайший старт — <b class="accent">готов обсуждать</b></p>
-      <p class="muted">Средний отклик — <b class="accent">до 24 часов</b></p>
+      <p class="muted" data-i18n="contact.nextStart" data-i18n-html>Next start date — <b class="accent">let’s discuss</b></p>
+      <p class="muted" data-i18n="contact.responseTime" data-i18n-html>Typical response — <b class="accent">within 24 hours</b></p>
     </article>
 
     <article class="card contact__links reveal">
-      <p class="mono muted">// прямые контакты</p>
+      <p class="mono muted" data-i18n="contact.direct">// direct contact</p>
 
       <a class="contact__link" data-config-href="emailLink">
         <span>Email</span><b data-config="email">lugachev70@gmail.com</b>
@@ -344,7 +338,7 @@
       </a>
 
       <button type="button" class="btn btn--ghost btn--full copy-btn" data-config-copy="email">
-        Скопировать email
+        <span data-i18n="contact.copyEmail">Copy email</span>
       </button>
     </article>
   </div>
@@ -355,8 +349,8 @@
 <!-- FOOTER -->
 <footer class="footer">
   <div class="container footer__inner">
-    <p class="muted">© <span id="year"></span> <span data-config="fullName">Алексей Лугачев</span>. Все права защищены.</p>
-    <p class="mono muted">made with ♥ and Python</p>
+    <p class="muted">© <span id="year"></span> <span data-config="fullName">Alexey Lugachev</span>. <span data-i18n="footer.rights">All rights reserved.</span></p>
+    <p class="mono muted" data-i18n="footer.made">made with ♥ and Python</p>
   </div>
 </footer>
 

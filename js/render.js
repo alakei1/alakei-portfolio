@@ -8,10 +8,11 @@ function getNested(obj, path) {
 }
 
 /** Подставляет значения из config в элементы с data-config* */
-export function applyConfig(config) {
+export function applyConfig(config, language) {
+  const localized = config.localized[language];
   document.querySelectorAll('[data-config]').forEach((el) => {
     const key = el.dataset.config;
-    const value = getNested(config, key);
+    const value = localized[key] ?? getNested(config, key);
     if (value == null) return;
     const prefix = el.dataset.configPrefix || '';
     el.textContent = prefix + value;
@@ -52,19 +53,19 @@ export function applyConfig(config) {
 }
 
 /** ⭐ Рендер списка партнёров — ссылки кликабельны */
-export function renderPartners(container, partners) {
+export function renderPartners(container, partners, suffix, language) {
   if (!container || !Array.isArray(partners)) return;
 
   const html = partners
     .map((p) => `<a href="${p.url}" target="_blank" rel="noopener noreferrer"
-                    class="partner-link">${p.name}</a>`)
+                    class="partner-link">${p.localizedNames[language]}</a>`)
     .join(', ');
 
-  container.innerHTML = `${html} — инженеры, с которыми я работаю`;
+  container.innerHTML = `${html} ${suffix}`;
 }
 
 /** Рендер секции «Навыки» */
-export function renderSkills(container, skills) {
+export function renderSkills(container, skills, language, categoryLabel) {
   if (!container) return;
 
   const tabsHtml = skills.map((s) => `
@@ -75,7 +76,7 @@ export function renderSkills(container, skills) {
             aria-selected="${s.active ? 'true' : 'false'}"
             aria-controls="panel-${s.id}"
             tabindex="${s.active ? '0' : '-1'}">
-      ${s.label}
+      ${s.labels[language]}
     </button>
   `).join('');
 
@@ -85,19 +86,16 @@ export function renderSkills(container, skills) {
          role="tabpanel"
          aria-labelledby="tab-${s.id}"
          data-panel="${s.id}"
-         tabindex="0">
-      ${s.items.map((item) => `
-        <div class="skill">
-          <span>${item.name}</span>
-          <div class="bar"><i data-value="${item.value}"></i></div>
-          <b data-value="${item.value}">${item.value}%</b>
-        </div>
-      `).join('')}
+         tabindex="0"
+         aria-label="${s.labels[language]}">
+      <div class="skill-tags">
+        ${s.items.map((item) => `<span class="tag skill-tag">${item.labels[language]}</span>`).join('')}
+      </div>
     </div>
   `).join('');
 
   container.innerHTML = `
-    <div class="tabs" role="tablist" aria-label="Категории навыков">
+    <div class="tabs" role="tablist" aria-label="${categoryLabel}">
       ${tabsHtml}
     </div>
     ${panelsHtml}
@@ -105,13 +103,13 @@ export function renderSkills(container, skills) {
 }
 
 /** Рендер проектов + фильтров */
-export function renderProjects(gridEl, filtersEl, projects, categories) {
+export function renderProjects(gridEl, filtersEl, projects, categories, language) {
   if (!gridEl) return;
 
   gridEl.innerHTML = projects.map((p) => {
-    const linksHtml = p.links.map((l) =>
+    const linksHtml = p.links.map((l, index) =>
       `<a href="${l.url}" target="_blank" rel="noopener noreferrer"
-          class="link${l.muted ? ' link--muted' : ''}">${l.text}</a>`
+          class="link${l.muted ? ' link--muted' : ''}">${p.localized[language].links[index]}</a>`
     ).join('');
 
     const tagsHtml = p.tags.map((t) =>
@@ -124,8 +122,8 @@ export function renderProjects(gridEl, filtersEl, projects, categories) {
              style="--c1:${p.cover.c1};--c2:${p.cover.c2}"
              aria-hidden="true"></div>
         <div class="project__body">
-          <h3>${p.title}</h3>
-          <p>${p.description}</p>
+          <h3>${p.localized[language].title}</h3>
+          <p>${p.localized[language].description}</p>
           <div class="tags">${tagsHtml}</div>
           <div class="project__links">${linksHtml}</div>
         </div>
@@ -139,7 +137,7 @@ export function renderProjects(gridEl, filtersEl, projects, categories) {
     <button class="chip${i === 0 ? ' is-active' : ''}"
             data-filter="${c.key}"
             aria-pressed="${i === 0 ? 'true' : 'false'}">
-      ${c.label}
+      ${c.labels[language]}
     </button>
   `).join('');
 }
